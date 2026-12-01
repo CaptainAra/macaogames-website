@@ -21,3 +21,4 @@ ul{padding-left:20px;margin:0 0 14px}
 strong{color:var(--ink);font-weight:600}
 footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 footer a{color:var(--mute);margin-right:18px}
+.lang{margin-top:72px;padding-top:40px;border-top:1px solid var(--line)}
