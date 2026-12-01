@@ -147,6 +147,11 @@ p{margin:0}
 
 
 /* letter + contact */
+/* Studio-Abschnitt mit Kerninfos (Ziel des Menüpunkts „Studio“) */
+.studioinfo{padding-block:clamp(64px,calc(8vw / var(--z)),120px) clamp(24px,calc(3vw / var(--z)),48px)}
+.studio-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,calc(5vw / var(--z)),80px);align-items:start}
+.studio-grid p{color:var(--mute);max-width:52ch;margin-bottom:26px}
+.studio-grid .facts a{color:var(--ink)}
 .end{padding-block:clamp(24px,calc(4vw / var(--z)),40px) clamp(64px,calc(8vw / var(--z)),120px)}
 .end .in{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,calc(4vw / var(--z)),56px);align-items:stretch}
 .letter{background:#271d16;color:var(--ink);border:1px solid var(--line);border-radius:26px;padding:clamp(28px,calc(4vw / var(--z)),56px);position:relative;overflow:hidden;box-shadow:var(--shadow)}
@@ -168,7 +173,7 @@ footer img{height:36px;width:auto;opacity:.8}
 footer a{text-decoration:none;margin-left:22px}
 
 @media(max-width:760px){.panes{grid-template-columns:minmax(0,1fr)}.pane .cap{flex-direction:column;gap:2px}}
-@media(max-width:900px){.about .in{grid-template-columns:minmax(0,1fr);gap:18px}.intro,.studio .in,.end .in{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:minmax(0,1fr);gap:36px}.feat>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 20px}.feat .orb{width:96px;height:96px;grid-row:span 2;margin:0}}
+@media(max-width:900px){.studio-grid{grid-template-columns:minmax(0,1fr)}.about .in{grid-template-columns:minmax(0,1fr);gap:18px}.intro,.studio .in,.end .in{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:minmax(0,1fr);gap:36px}.feat>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 20px}.feat .orb{width:96px;height:96px;grid-row:span 2;margin:0}}
 @media(max-width:760px){.gal{grid-template-columns:minmax(0,1fr)}.thumbs{flex-direction:row;height:auto;min-height:0;margin-top:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory}.thumbs button{width:auto;flex:0 0 clamp(110px,28%,170px)}}
 @media(max-width:680px){.top nav a:not(.pill){display:none}.top .brand img{height:54px}.view .nav{width:42px;height:42px}footer a{margin:0 18px 0 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pane,.pane>img{transition:none}}
@@ -189,7 +194,7 @@ footer a{text-decoration:none;margin-left:22px}
   </div>
 </section>
 
-<section class="about g" id="studio"><div class="in">
+<section class="about g" id="intro"><div class="in">
   <h2>A warm lamp, a quiet task, and nowhere else to be.</h2>
   <div>
     <p>Our games are made for the hour after a long day. You pick something up, take your time with it and watch it slowly come back to life: a coin that spent a century in the ground, a cat that finally curls up and purrs.</p>
@@ -210,7 +215,7 @@ footer a{text-decoration:none;margin-left:22px}
   <div class="intro">
     <div>
       <p class="pitch">A calm coin restoration game. Turn every coin freely in 3D and work away soil, crust and corrosion layer by layer, keeping the patina that makes it valuable. Then decide: sell it, or keep it in your collection.</p>
-      <div class="acts"><a class="btn solid" href="https://store.steampowered.com/app/5710960/">Wishlist on Steam</a></div>
+      <div class="acts"><a class="btn solid" href="https://store.steampowered.com/app/5710960/">Wishlist on Steam</a><a class="btn" href="press/verdigris.html">Press kit</a></div>
     </div>
     <dl class="facts">
       <div><dt>Genre</dt><dd>Cozy restoration</dd></div>
@@ -246,7 +251,7 @@ footer a{text-decoration:none;margin-left:22px}
   <div class="intro">
     <div>
       <p class="pitch">A cozy first-person game about putting every cat to bed. Sixty to a hundred and eighty cats are loose in every level. Find them, scoop them up, carry them over and watch them curl up and purr.</p>
-      <div class="acts"><a class="btn solid" href="https://store.steampowered.com/app/5707330/">Wishlist on Steam</a></div>
+      <div class="acts"><a class="btn solid" href="https://store.steampowered.com/app/5707330/">Wishlist on Steam</a><a class="btn" href="press/purrfect-order.html">Press kit</a></div>
     </div>
     <dl class="facts">
       <div><dt>Genre</dt><dd>Cozy sorting</dd></div>
@@ -279,6 +284,24 @@ footer a{text-decoration:none;margin-left:22px}
   </div>
 </div></section>
 
+<section class="studioinfo g" id="studio"><div class="in">
+  <div class="lead-in"><h2>About us</h2><p>An independent one-person studio from Hannover, Germany.</p></div>
+  <div class="studio-grid">
+    <div>
+      <p>Macao Games makes cozy, tactile games for PC: quiet games without timers or fail states, full of small details worth discovering. Two of them are in the works right now, Verdigris and Purrfect Order.</p>
+      <div class="acts"><a class="btn solid" href="press/">Press kits</a><a class="btn" href="#contact">Contact</a></div>
+    </div>
+    <dl class="facts">
+      <div><dt>Based in</dt><dd>Hannover, Germany</dd></div>
+      <div><dt>Games</dt><dd>Verdigris, Purrfect Order</dd></div>
+      <div><dt>Platform</dt><dd>PC (Steam)</dd></div>
+      <div><dt>Engine</dt><dd>Godot</dd></div>
+      <div><dt>Press</dt><dd><a href="press/">Press kits</a></dd></div>
+      <div><dt>Contact</dt><dd><a href="mailto:ara@macao-games.com">ara@macao-games.com</a></dd></div>
+    </dl>
+  </div>
+</div></section>
+
 <section class="end g"><div class="in">
   <div class="hello" id="contact">
     <h2>Say hello.</h2>
@@ -289,7 +312,7 @@ footer a{text-decoration:none;margin-left:22px}
 
 <footer class="g"><div class="in">
   <img src="img/macao-white.png" alt="Macao Games">
-  <span>© 2026 Macao Games<a href="impressum.html">Imprint</a><a href="datenschutz.html">Privacy</a></span>
+  <span>© 2026 Macao Games<a href="press/">Press</a><a href="impressum.html">Imprint</a><a href="datenschutz.html">Privacy</a></span>
 </div></footer>
 
 

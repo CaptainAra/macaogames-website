@@ -1,0 +1,56 @@
+Purrfect Order – press kit
+
+A cozy first-person game about putting every cat to bed.
+
+Developer: Macao Games, Hannover, Germany
+Platform: PC (Steam)
+Free demo: Steam Next Fest, June 2027
+Release: Q3 2027 (planned)
+Price: To be announced
+Languages: English
+Steam: https://store.steampowered.com/app/5707330/
+Website: https://macao-games.com
+Press contact: ara@macao-games.com
+
+SHORT DESCRIPTION
+Purrfect Order is a cozy first-person game about putting every cat to bed. Each fur colour has its own kind of bed.
+
+MEDIUM DESCRIPTION
+Somebody let the cats out. In every level, sixty to a hundred and eighty cats roam free, napping in plain sight or hiding in drawers, lockers and overhead bins. Find them, scoop them up, carry them over and watch them curl up and purr. Every coat has its own kind of bed, there is no timer and no way to fail.
+
+LONG DESCRIPTION
+WHERE DID THEY ALL GO?
+Sixty to a hundred and eighty cats are loose in every level. Some nap in plain sight, others are tucked into drawers, lockers, overhead bins and the claw machine. Listen closely: a hidden cat gives itself away with a muffled meow.
+
+EVERY COAT HAS ITS BED
+Sorting goes by fur colour, never by collar or hat. Eleven coats, eleven kinds of bed: grey cats go in the basket, siamese on the cushion, tuxedos in the suitcase. Put a cat in the right spot and it curls up and sleeps; put it in the wrong one and it hops out and wanders off to think about what you did.
+
+THIRTEEN PLACES TO TIDY
+From the Cat Café, the Manor House and the Jumbo Jet to the Cruise Ship, the Moon Base, the Starship Meowtiny and the Carnival, every level has its own hiding spots, secrets and a set of collectible trading cards to find.
+
+A POCKETFUL OF MISCHIEF
+Cats are fast and you only have two hands. Lure them with a laser pointer or a rustling treat bag, carry two at once in a cat box, roll them across the floor in bubble wrap, or float up to the gallery with a cat-head balloon.
+
+NO TIMER, NO FAIL STATE
+The clock only counts up, so you can chase a best time or ignore it entirely. Stop and pet a cat whenever you like: scratch its head and it purrs, stroke its back and it arches, and if you go for the tail, you will hear about it.
+
+FEATURES
+- 13 levels: from the Cat Café and the Manor House to the Moon Base, the Starship Meowtiny and the Carnival
+- 60 to 180 cats per level: each of the eleven fur colours has its own kind of bed
+- Tools of the trade: laser pointer, treat bag, cat box, bubble wrap, cat-head balloon and glider
+- Secrets and trading cards: 44 collectible cards in eleven sets and hidden secrets in many levels
+- Pet every cat: head and back are fine, the tail is not
+- No timer, no fail state: the clock only counts up, for anyone who wants a best time
+
+BEHIND THE GAME
+Purrfect Order began as an antidote to grey days: something cute and funny that takes your mind off the everyday and lets you unwind.
+It was made by a passionate cat lover, with two cats asleep in a little bed in front of the screen for most of its development.
+
+ABOUT THE DEVELOPER
+Behind Macao Games is Ara, who studied ecology, works as an editor and makes games, usually with two cats curled up in a little bed in front of the screen.
+Both games grew out of old loves: as a kid, Ara hunted for coins at flea markets and sorted them into an album, and cats have been part of Ara’s life for just as long.
+
+CREDITS
+Created by Macao Games. Made with Godot. A full list of third-party music and sound credits is included in the game.
+
+All material in this press kit may be used freely for articles, videos and streams about Purrfect Order.

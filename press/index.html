@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Press · Macao Games</title>
+<meta name="description" content="Press kits for Verdigris and Purrfect Order by Macao Games.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="stylesheet" href="press.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="../"><img src="../img/macao-white.png" alt="Macao Games"></a><nav aria-label="Press kits"><a href="./" aria-current="page">Studio</a><a href="verdigris.html">Verdigris</a><a href="purrfect-order.html">Purrfect Order</a><a href="../">Website</a></nav></div>
+  <h1>Macao Games <i>press</i></h1>
+  <p style="font-size:19px;margin:10px 0 36px;max-width:60ch">Macao Games is an independent one-person studio from Hannover, Germany, making cozy games.</p>
+  <div class="games"><a href="verdigris.html"><img src="verdigris/thumbs/verdigris-capsule-main.jpg" alt="Verdigris"><h3>Verdigris press kit</h3><p>A calm, tactile coin restoration game.</p></a><a href="purrfect-order.html"><img src="purrfect-order/thumbs/purrfect-order-capsule-main.jpg" alt="Purrfect Order"><h3>Purrfect Order press kit</h3><p>A cozy first-person game about putting every cat to bed.</p></a></div>
+  <section><h2>Studio logos</h2><div class="grid">
+<a class="item" href="studio/macao-games-logo-white.png" download><div class="pic contain check"><img src="studio/macao-games-logo-white.png" alt="Logo, light" loading="lazy"></div><span><b>Logo, light</b>transparent PNG</span></a>
+<a class="item" href="studio/macao-games-logo-black.png" download><div class="pic contain light"><img src="studio/macao-games-logo-black.png" alt="Logo, dark" loading="lazy"></div><span><b>Logo, dark</b>transparent PNG</span></a>
+<a class="item" href="studio/macao-games-icon.png" download><div class="pic contain check"><img src="studio/macao-games-icon.png" alt="Icon" loading="lazy"></div><span><b>Icon</b>PNG</span></a>
+  </div></section>
+  <footer><span>© 2026 Macao Games · Press contact: <a href="mailto:ara@macao-games.com">ara@macao-games.com</a></span><span><a href="../impressum.html">Imprint</a><a href="../datenschutz.html">Privacy</a></span></footer>
+</div>
+<script>
+document.querySelectorAll('.copy button').forEach(b => b.addEventListener('click', async () => {
+  const t = b.closest('.copy').querySelector('.txt').innerText.trim();
+  try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; } catch (e) { b.textContent = 'Select and copy'; }
+  setTimeout(() => b.textContent = 'Copy', 1800);
+}));
+</script>
+</body>
+</html>
