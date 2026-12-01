@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Macao Games: Cozy games for rainy days</title>
+<meta name="description" content="Macao Games is an independent game studio from Hannover, Germany, making cozy, tactile games.">
+<link rel="canonical" href="https://macao-games.com/">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Macao Games: Cozy games for rainy days">
+<meta property="og:description" content="An independent studio from Hannover, Germany, making cozy, tactile games: Verdigris and Purrfect Order.">
+<meta property="og:image" content="https://macao-games.com/img/og-image.jpg">
+<meta property="og:url" content="https://macao-games.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16100c">
+<link rel="preload" href="fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Schriften liegen auf der eigenen Seite (keine Verbindung zu Google, DSGVO). Lizenzen: fonts/LICENSE-*.txt */
+@font-face{font-family:"DM Serif Display";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/dm-serif-display-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Serif Display";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/dm-serif-display-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:Fraunces;font-style:normal;font-weight:300 600;font-display:swap;src:url(fonts/fraunces-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:Fraunces;font-style:italic;font-weight:300 500;font-display:swap;src:url(fonts/fraunces-latin-wght-italic.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/figtree-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/figtree-latin-600-normal.woff2) format("woff2")}
+/* VOICE occasion, hushed and warm
+   IDEA a rainy evening seen from a lamp-lit room: dusk blue outside, warm light inside
+   PICTURE the workshop window with falling rain as a full-screen video, both games resting on its lower edge
+   COLOUR dusk blue ground, warm linen ink, lamplight honey glow; patina green for Verdigris, cat-nose peach for Purrfect Order
+   TYPE Fraunces + Figtree
+   LAYOUT laptop: hero a full screen of rain video with two game cards on its edge; phone: everything stacks, video first */
+:root{--bg:#16100c;--bg2:#1f1712;--card:#271d16;--ink:#f6ecdf;--mute:#c2b09c;--line:rgba(246,236,223,.13);--lamp:#f2bd7c;--v:#8fcfb2;--p:#f6b19b;--paper:#f3e5d0;--paper-ink:#2c1d12;--shade:22,16,12;color-scheme:dark}
+/* Maßstab: wirkt auf großen Bildschirmen wie 90 % Browser-Zoom (Nutzer 01.12.). Bildschirmbezogene Maße (vw/svh) werden durch --z geteilt, damit sie wie beim echten Zoom gleich groß bleiben. */
+:root{--z:1}
+@media(min-width:1200px){:root{--z:.9;zoom:.9}}
+/* Schatten folgt der Form (runde Ecken, kein Versatz zur Seite, kein negativer Spread), strahlt nur knapp aus */
+:root{--shadow:0 2px 4px rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.38)}
+:root{--head:"DM Serif Display",Georgia,serif}   /* Überschriften-Schrift; Entwurfs-Umschalter unten auf der Seite */
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);font-weight:350;line-height:1.04;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0}
+.g{padding-left:max(calc(5vw / var(--z)),16px,env(safe-area-inset-left,0px));padding-right:max(calc(5vw / var(--z)),16px,env(safe-area-inset-right,0px))}
+.in{max-width:1280px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid rgba(246,236,223,.35);transition:background .3s,border-color .3s,color .3s;cursor:pointer;font-family:inherit;background:none;color:var(--ink)}
+.btn:hover{border-color:var(--ink);background:rgba(246,236,223,.08)}
+.btn.solid{background:var(--ink);color:var(--paper-ink);border-color:var(--ink)}
+.btn.solid:hover{background:var(--lamp);border-color:var(--lamp)}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+
+/* header */
+.top{position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;padding-block:22px}
+.top .in{display:flex;align-items:center;gap:24px}
+.top .brand img{height:66px;width:auto}
+.top nav{margin-left:auto;display:flex;align-items:center;gap:clamp(14px,calc(2.4vw / var(--z)),34px);font-size:15px;font-weight:500}
+.top nav a{text-decoration:none;color:rgba(246,236,223,.82)}
+.top nav a:hover{color:var(--ink)}
+.top nav .pill{border:1px solid rgba(246,236,223,.35);padding:9px 18px;border-radius:999px}
+
+/* hero: evening light, rain on the window */
+.hero{position:relative;overflow:hidden;min-height:max(520px,min(calc(100svh / var(--z)),980px));display:grid;align-items:end}
+.hero .bg{position:absolute;inset:0 0 4px 0;width:100%;height:calc(100% - 4px);object-fit:cover;object-position:50% 50%;opacity:.999}   /* nie als Grafikkarten-Overlay: sonst wechselt die Darstellung beim Scrollen und der Verlauf flackert */
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(22,16,12,0) 58%,rgba(22,16,12,.55) 80%,var(--bg) 97%),linear-gradient(180deg,rgba(14,10,8,.45) 0%,transparent 16%),linear-gradient(90deg,rgba(14,10,8,.62) 0%,rgba(14,10,8,.3) 38%,transparent 62%)}   /* Überblendung nach unten zuoberst, damit sie auch links sauber in --bg endet */
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.hero .copy{position:relative;z-index:3;padding-bottom:clamp(56px,calc(9vh / var(--z)),110px);width:100%}
+.hero h1{font-size:clamp(3rem,calc(7.4vw / var(--z)),7rem);max-width:6.374em}
+.hero h1 i{font-style:italic;font-weight:300;color:var(--lamp)}
+.hero p{max-width:44ch;font-size:clamp(17px,calc(1.4vw / var(--z)),19px);margin:22px 0 0;color:rgba(246,236,223,.88)}
+
+/* studio text right under the hero (Nutzer 01.12.) */
+.about{padding-block:clamp(16px,calc(3vw / var(--z)),48px) clamp(28px,calc(4vw / var(--z)),56px)}
+.about .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,calc(5vw / var(--z)),80px);align-items:center}   /* Überschrift immer mittig zum Textblock rechts (Nutzer 01.12.) */
+.about h2{font-size:clamp(3rem,calc(4.2vw / var(--z)),3.8rem);color:var(--lamp)}   /* Farbton wie „for rainy days“ (nur die Farbe) */
+.about p{color:var(--mute);max-width:56ch;font-size:clamp(14px,calc(1.1745vw / var(--z)),17px)}   /* schrumpft im selben Verhältnis wie die Überschrift daneben (4,2 / 3,576), Nutzer 01.12. */
+.about p+p{margin-top:14px}
+
+/* short lead-ins above the game tiles and above each game */
+.lead-in{display:grid;gap:8px;margin-bottom:clamp(20px,calc(2.4vw / var(--z)),32px)}
+.lead-in h2{font-size:clamp(1.9rem,calc(3vw / var(--z)),2.8rem)}
+.lead-in p{color:var(--mute);max-width:52ch}
+
+/* two windows: both games */
+.worlds{padding-block:clamp(8px,calc(2vw / var(--z)),24px) clamp(24px,calc(4vw / var(--z)),48px)}
+/* Kacheln = Steam-Main-Capsules (Bild und Logo wie bei Steam, nicht frei gesetzt) */
+.panes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,calc(1.6vw / var(--z)),24px)}
+.pane{display:grid;gap:12px;text-decoration:none;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pane>img{width:100%;aspect-ratio:1232/706;object-fit:cover;border-radius:22px;box-shadow:var(--shadow)}
+/* Hover (Nutzer 01.12., Variante 2): Kachel unter der Maus wächst, die andere schrumpft um gleich viel (1,14 + 0,86 = 2),
+   jeweils zur Außenkante verankert: Abstand bleibt gleich, Bilder bleiben vollständig, nichts darunter verrutscht */
+.worlds .lead-in{margin-bottom:clamp(36px,calc(4vw / var(--z)),60px)}   /* Platz für die beim Hover nach oben wachsende Kachel */
+.pane:first-child{transform-origin:0 50%}
+.pane:last-child{transform-origin:100% 50%}
+@media(hover:hover) and (min-width:761px){.panes:has(.pane:first-child:hover) .pane:first-child,.panes:has(.pane:last-child:hover) .pane:last-child{transform:scale(1.14)}.panes:has(.pane:first-child:hover) .pane:last-child,.panes:has(.pane:last-child:hover) .pane:first-child{transform:scale(.86)}}
+.pane .cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:16px;color:rgba(246,236,223,.88);padding-inline:4px}
+.pane .cap b{font-weight:600}
+.pane .cap i{font-style:normal;white-space:nowrap;color:var(--acc);font-weight:600;transition:transform .3s}
+.pane:hover .cap i{transform:translateX(4px)}
+
+/* games */
+.game{position:relative;padding-block:clamp(56px,calc(8vw / var(--z)),120px)}
+.game::before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--kulisse) center top/100% auto no-repeat}   /* Steam-Seitenhintergrund als Kulisse (Nutzer 01.12., Idee 1): abgedunkelt, rundum weich ins Braun ausgeblendet, mit Rauschen gegen Stufen */
+.v{--kulisse:url(img/bg-verdigris.png)}
+.p{--kulisse:url(img/bg-po.png)}
+.game>.in{position:relative}
+.v,.p{--acc:var(--lamp);--glow:rgba(242,189,124,.07)}   /* eine Akzentfarbe für beide Spiele (Nutzer 01.12.) */
+/* Spiel-Header = Steam-Bibliotheksbild mit Logo (Verdigris: library_hero_alt_mit_logo, Purrfect Order: Logo-Lage wie in der Steam-Vorschau) */
+.stage{position:relative;width:100%;aspect-ratio:3840/1240;border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}
+.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,calc(5vw / var(--z)),80px);margin-top:clamp(28px,calc(3vw / var(--z)),44px);position:relative;z-index:2;align-items:start}
+.intro .pitch{font-size:clamp(18px,calc(1.5vw / var(--z)),20px);margin:0 0 28px;max-width:50ch}
+.facts{margin:0;display:grid;align-content:end}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding-block:13px;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0;text-align:right}
+.facts .hi{color:var(--acc)}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,calc(4vw / var(--z)),56px);margin-top:clamp(56px,calc(7vw / var(--z)),96px)}
+.feat .orb{width:112px;height:112px;border-radius:50%;object-fit:cover;margin-bottom:22px;box-shadow:0 0 0 1px var(--line),var(--shadow)}
+.feat h3{font-size:clamp(1.5rem,calc(2.2vw / var(--z)),1.9rem);margin-bottom:10px}
+.feat p{color:var(--mute)}
+.quote{font-family:var(--head);font-style:italic;font-weight:300;font-size:clamp(1.6rem,calc(3vw / var(--z)),2.6rem);line-height:1.25;max-width:18.719em;margin:clamp(56px,calc(7vw / var(--z)),96px) auto 0;text-align:center;color:rgba(246,236,223,.92);text-wrap:balance}
+.quote small{display:block;font:500 15px Figtree,sans-serif;color:var(--mute);margin-top:14px;font-style:normal}
+
+/* gallery */
+.gal{margin-top:clamp(56px,calc(7vw / var(--z)),96px);display:grid;grid-template-columns:min(calc(100% - 196px),calc((calc(100svh / var(--z)) - 130px) * 16 / 9)) 180px;justify-content:center;column-gap:16px}   /* Vorschaubilder rechts: breite, flache Bildschirme (Nutzer 2185×686) */
+.gal .bar{grid-column:1 / -1;display:flex;justify-content:space-between;align-items:end;gap:16px;margin:0 0 16px}
+.gal h3{font-size:clamp(1.6rem,calc(2.4vw / var(--z)),2.1rem)}
+.gal .count{color:var(--mute);font-size:15px;font-variant-numeric:tabular-nums}
+.view{position:relative;border-radius:22px;overflow:hidden;background:var(--bg2);aspect-ratio:16/9;width:100%;box-shadow:var(--shadow)}
+.view img{width:100%;height:100%;object-fit:contain;transition:opacity .35s}
+.view img.fade{opacity:0}
+.view .nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;background:rgba(var(--shade),.6);backdrop-filter:blur(6px);color:var(--ink);font-size:22px;cursor:pointer}
+.view .nav:hover{background:rgba(var(--shade),.85)}
+.view .prev{left:16px}.view .next{right:16px}
+.thumbs{display:flex;flex-direction:column;gap:10px;height:0;min-height:100%;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;padding:3px}
+.thumbs::-webkit-scrollbar{display:none}
+.thumbs button{flex:0 0 auto;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:0;padding:0;cursor:pointer;opacity:.55;transition:opacity .3s;scroll-snap-align:start;background:var(--bg2)}
+.thumbs button[aria-current="true"]{opacity:1;box-shadow:0 0 0 2px var(--acc)}
+.thumbs button:hover{opacity:.9}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+
+
+/* letter + contact */
+.end{padding-block:clamp(24px,calc(4vw / var(--z)),40px) clamp(64px,calc(8vw / var(--z)),120px)}
+.end .in{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,calc(4vw / var(--z)),56px);align-items:stretch}
+.letter{background:#271d16;color:var(--ink);border:1px solid var(--line);border-radius:26px;padding:clamp(28px,calc(4vw / var(--z)),56px);position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.letter h2{font-size:clamp(2rem,calc(3.4vw / var(--z)),3rem);margin-bottom:12px;position:relative}
+.letter p{color:var(--mute);max-width:44ch}
+form{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+input{flex:1 1 220px;font:16px Figtree,sans-serif;padding:15px 20px;border-radius:999px;border:1px solid rgba(246,236,223,.22);background:var(--bg);color:var(--ink)}
+input::placeholder{color:rgba(246,236,223,.45)}
+
+.letter .note{font-size:14px;margin-top:14px;color:var(--mute)}
+.hello{display:grid;align-content:center;gap:14px;padding:clamp(8px,calc(2vw / var(--z)),24px)}
+.hello h2{font-size:clamp(2rem,calc(3.4vw / var(--z)),3rem)}
+.hello p{color:var(--mute)}
+.mail{font-family:var(--head);font-size:clamp(1.6rem,calc(3vw / var(--z)),2.5rem);text-decoration:none;border-bottom:1px solid var(--line);justify-self:start;overflow-wrap:anywhere;margin-top:10px}
+.mail:hover{border-color:var(--lamp)}
+footer{padding-block:28px calc(32px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer img{height:30px;width:auto;opacity:.8}
+footer a{text-decoration:none;margin-left:22px}
+
+@media(max-width:760px){.panes{grid-template-columns:minmax(0,1fr)}.pane .cap{flex-direction:column;gap:2px}}
+@media(max-width:900px){.about .in{grid-template-columns:minmax(0,1fr);gap:18px}.intro,.studio .in,.end .in{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:minmax(0,1fr);gap:36px}.feat>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 20px}.feat .orb{width:96px;height:96px;grid-row:span 2;margin:0}}
+@media(max-width:760px){.gal{grid-template-columns:minmax(0,1fr)}.thumbs{flex-direction:row;height:auto;min-height:0;margin-top:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory}.thumbs button{width:auto;flex:0 0 clamp(110px,28%,170px)}}
+@media(max-width:680px){.top nav a:not(.pill){display:none}.top .brand img{height:46px}.view .nav{width:42px;height:42px}footer a{margin:0 18px 0 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pane,.pane>img{transition:none}}
+</style>
+</head>
+<body>
+<header class="top g"><div class="in">
+  <a class="brand" href="#"><img src="img/macao-white.png" alt="Macao Games"></a>
+  <nav aria-label="Main"><a href="#verdigris">Verdigris</a><a href="#purrfect">Purrfect Order</a><a href="#studio">Studio</a><a class="pill" href="#contact">Contact</a></nav>
+</div></header>
+
+<section class="hero g">
+  <video class="bg" id="rain" src="img/hero-rain.mp4" poster="img/hero-rain-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="in copy">
+    <h1>Cozy games <i>for rainy days</i></h1>
+    <p>Macao Games is a small studio from Hannover. We make slow, tactile games where you restore old coins by lamplight or put a houseful of sleepy cats to bed.</p>
+  </div>
+</section>
+
+<section class="about g" id="studio"><div class="in">
+  <h2>A warm lamp, a quiet task, and nowhere else to be.</h2>
+  <div>
+    <p>Our games are made for the hour after a long day. You pick something up, take your time with it and watch it slowly come back to life: a coin that spent a century in the ground, a cat that finally curls up and purrs.</p>
+    <p>Nothing chases you and nothing runs out. Just rain on the window and the small, honest satisfaction of a job done carefully.</p>
+  </div>
+</div></section>
+
+<section class="worlds g" aria-label="Our games">
+<div class="in lead-in"><h2>Two small worlds</h2><p>One about old coins, one about sleepy cats. Pick a window.</p></div>
+<div class="in panes">
+  <a class="pane v" href="#verdigris"><img src="img/tile-verdigris.jpg" alt="Verdigris, The Coin Restorer"><span class="cap"><b>Restore historical coins layer by layer.</b><i>Demo October 2027 →</i></span></a>
+  <a class="pane p" href="#purrfect"><img src="img/tile-po.jpg" alt="Purrfect Order"><span class="cap"><b>Put every cat to bed.</b><i>Demo June 2027 →</i></span></a>
+</div></section>
+
+<section class="game v g" id="verdigris"><div class="in">
+  <div class="lead-in"><h2>Some coins spent a hundred years underground</h2><p>Verdigris is about bringing them back, one careful layer at a time.</p></div>
+  <div class="stage"><img src="img/header-verdigris.jpg" alt="Verdigris, The Coin Restorer: the workshop desk with an old radio" loading="lazy"></div>
+  <div class="intro">
+    <div>
+      <p class="pitch">A calm coin restoration game. Turn every coin freely in 3D and work away soil, crust and corrosion layer by layer, keeping the patina that makes it valuable. Then decide: sell it, or keep it in your collection.</p>
+      <div class="acts"><a class="btn solid" href="https://store.steampowered.com/app/5710960/">Wishlist on Steam</a></div>
+    </div>
+    <dl class="facts">
+      <div><dt>Genre</dt><dd>Cozy restoration</dd></div>
+      <div><dt>Platform</dt><dd>PC (Steam)</dd></div>
+      <div><dt>Languages</dt><dd>English, German</dd></div>
+      <div><dt>Free demo</dt><dd class="hi">Steam Next Fest, October 2027 (planned)</dd></div>
+      <div><dt>Full release</dt><dd>Q4 2027</dd></div>
+    </dl>
+  </div>
+  <div class="feat">
+    <div><img class="orb" src="img/coin-dirty.jpg" alt="A coin crusted with soil"><h3>Clean it by hand</h3><p>Nylon brush, toothpick, glass-fibre pen and treatment solution. Press too hard or pick the wrong tool, and the scratch stays.</p></div>
+    <div><img class="orb" src="img/coin-silver.jpg" alt="A cleaned Hawaiian silver dollar"><h3>Find out what you hold</h3><p>Portraits, dates and inscriptions emerge as you work, and the coin's name and value grow with every detail. The scale on your desk spots the fakes.</p></div>
+    <div><img class="orb" src="img/coin-gold.jpg" alt="A gold double eagle"><h3>Buy, sell, collect</h3><p>Rummage through the flea market junk tin, weigh up offers on your smartphone and fill a leather album with your favourites.</p></div>
+  </div>
+  <div class="gal" data-gal>
+    <div class="bar"><h3>Screenshots</h3><span class="count" aria-live="polite"></span></div>
+    <div class="view" tabindex="0" aria-label="Verdigris screenshots, use the arrow keys"><img alt=""><button class="nav prev" type="button" aria-label="Previous screenshot">‹</button><button class="nav next" type="button" aria-label="Next screenshot">›</button></div>
+    <div class="thumbs">
+      <button type="button"><img src="img/verdigris-shot1.jpg" alt="The workshop desk with a crusted coin on the station" loading="lazy"></button>
+      <button type="button"><img src="img/verdigris-shot2.jpg" alt="A coin half covered in soil" loading="lazy"></button>
+      <button type="button"><img src="img/verdigris-shot3.jpg" alt="A silver coin with dark tarnish" loading="lazy"></button>
+      <button type="button"><img src="img/verdigris-shot4.jpg" alt="A worn silver coin during cleaning" loading="lazy"></button>
+      <button type="button"><img src="img/verdigris-shot5.jpg" alt="A cleaned Hawaiian silver dollar" loading="lazy"></button>
+      <button type="button"><img src="img/verdigris-shot6.jpg" alt="A gleaming gold double eagle" loading="lazy"></button>
+    </div>
+  </div>
+  <p class="quote">Rain on the window, a cat asleep beside the lamp, an old radio on the desk.<small>From King Kalākaua's silver dollar to Hārūn al-Rashīd's gold dinar, every coin is based on a real historical piece.</small></p>
+</div></section>
+
+<section class="game p g" id="purrfect"><div class="in">
+  <div class="lead-in"><h2>Meanwhile, in a house full of cats</h2><p>Sixty to a hundred and eighty of them, and every single one needs a bed.</p></div>
+  <div class="stage"><img src="img/header-po.jpg" alt="Purrfect Order: cats asleep in a basket, a box and on a red cushion" loading="lazy"></div>
+  <div class="intro">
+    <div>
+      <p class="pitch">A cozy first-person game about putting every cat to bed. Sixty to a hundred and eighty cats are loose in every level. Find them, scoop them up, carry them over and watch them curl up and purr.</p>
+      <div class="acts"><a class="btn solid" href="https://store.steampowered.com/app/5707330/">Wishlist on Steam</a><a class="btn" href="https://purrfectorder.com">purrfectorder.com</a></div>
+    </div>
+    <dl class="facts">
+      <div><dt>Genre</dt><dd>Cozy sorting</dd></div>
+      <div><dt>Platform</dt><dd>PC (Steam)</dd></div>
+      <div><dt>Free demo</dt><dd class="hi">Steam Next Fest, June 2027</dd></div>
+      <div><dt>Full release</dt><dd>Q3 2027</dd></div>
+    </dl>
+  </div>
+  <div class="feat">
+    <div><img class="orb" src="img/cat-basket.jpg" alt="Two grey tabbies asleep in a basket"><h3>Every coat has its bed</h3><p>Eleven coats, eleven kinds of bed. Grey cats go in the basket, siamese on the cushion, tuxedos in the suitcase.</p></div>
+    <div><img class="orb" src="img/cat-siamese.jpg" alt="A siamese cat asleep on a red cushion"><h3>No timer, no fail state</h3><p>The clock only counts up. Stop and pet a cat whenever you like. Head and back are fine, the tail is not.</p></div>
+    <div><img class="orb" src="img/cat-ginger.jpg" alt="A ginger cat dozing on a bench"><h3>A pocketful of mischief</h3><p>Laser pointer, treat bag, bubble wrap and a cat-head balloon for the cats who made it up to the gallery.</p></div>
+  </div>
+  <div class="gal" data-gal>
+    <div class="bar"><h3>Screenshots</h3><span class="count" aria-live="polite"></span></div>
+    <div class="view" tabindex="0" aria-label="Purrfect Order screenshots, use the arrow keys"><img alt=""><button class="nav prev" type="button" aria-label="Previous screenshot">‹</button><button class="nav next" type="button" aria-label="Next screenshot">›</button></div>
+    <div class="thumbs">
+      <button type="button"><img src="img/po-shot1.jpg" alt="Cats roaming a cat café with scratching posts" loading="lazy"></button>
+      <button type="button"><img src="img/po-shot3.jpg" alt="Cats in the hall of a manor house" loading="lazy"></button>
+      <button type="button"><img src="img/po-shot4.jpg" alt="A box full of cats at the MS Catnip reception" loading="lazy"></button>
+      <button type="button"><img src="img/po-shot5.jpg" alt="Cats on the sunny deck of a cruise ship" loading="lazy"></button>
+      <button type="button"><img src="img/po-shot6.jpg" alt="Cats in a neon arcade and bowling alley" loading="lazy"></button>
+      <button type="button"><img src="img/po-shot7.jpg" alt="White cats in a secret laboratory" loading="lazy"></button>
+      <button type="button"><img src="img/po-shot8.jpg" alt="An underwater aquarium tunnel" loading="lazy"></button>
+      <button type="button"><img src="img/po-shot9.jpg" alt="Cats under a glass aquarium dome" loading="lazy"></button>
+      <button type="button"><img src="img/po-shot10.jpg" alt="Cats running down the aisle of a jumbo jet" loading="lazy"></button>
+      <button type="button"><img src="img/po-shot11.jpg" alt="A cat in a space helmet on the moon" loading="lazy"></button>
+      <button type="button"><img src="img/po-shot2.jpg" alt="Two tabby cats asleep in a basket" loading="lazy"></button>
+    </div>
+  </div>
+</div></section>
+
+<section class="end g"><div class="in">
+  <div class="hello" id="contact">
+    <h2>Say hello.</h2>
+    <p>Press, streamers, publishers, or anyone with a good cat photo.</p>
+    <a class="mail" href="mailto:ara@macao-games.com">ara@macao-games.com</a>
+  </div>
+</div></section>
+
+<footer class="g"><div class="in">
+  <img src="img/macao-white.png" alt="Macao Games">
+  <span>© 2026 Macao Games<a href="impressum.html">Imprint</a><a href="datenschutz.html">Privacy</a></span>
+</div></footer>
+
+
+<script>
+{
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Überschriften in DM Serif Display (Nutzer 01.12., Schrift 5). Die Zeilenumbrüche entsprechen weiter denen mit
+  // Fraunces: Bekommt eine Überschrift mehr Zeilen, wird sie schrittweise verkleinert (so wie in der Schriftvorschau).
+  // Damit breitere Schriften keine zusätzlichen Zeilen erzeugen, wird jede Überschrift so weit verkleinert,
+  // dass ihr Text höchstens so breit ist wie mit Fraunces. Schmalere Schriften behalten ihre Größe.
+  const heads = {fraunces: 'Fraunces, Georgia, serif', dmserif: '"DM Serif Display", Georgia, serif'};
+  const headEls = [...document.querySelectorAll('h1, h2, h3, .quote, .mail')];
+  const meas = document.createElement('canvas').getContext('2d');
+  const textW = (el, fam, px) => { const cs = getComputedStyle(el); meas.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + px + 'px ' + fam; return meas.measureText(el.firstChild && el.firstChild.nodeType === 3 && el.querySelector('small') ? el.firstChild.textContent : el.textContent).width; };
+  let curHead = 'dmserif', fitTimer = 0;
+  const lineCount = el => { const r = document.createRange(); r.selectNodeContents(el); return new Set([...r.getClientRects()].filter(x => x.width > 1).map(x => Math.round(x.top))).size; };
+  const fitHeads = () => {
+    // Zeilenzahl jeder Überschrift mit Fraunces messen (synchron, ohne sichtbares Umschalten) ...
+    const root = document.documentElement.style;
+    root.setProperty('--head', heads.fraunces);
+    headEls.forEach(el => { el.style.fontSize = ''; el.style.maxWidth = ''; });
+    const ref = headEls.map(lineCount);
+    // Feldbreite mit Fraunces einfrieren: sonst schrumpft eine em-Höchstbreite beim Verkleinern mit
+    const maxW = headEls.map(el => getComputedStyle(el).maxWidth);
+    // ... dann die gewählte Schrift einsetzen und jede Überschrift, die mehr Zeilen bekommt, schrittweise verkleinern
+    const fam = heads[curHead];
+    root.setProperty('--head', fam);
+    headEls.forEach((el, i) => {
+      if (maxW[i] !== 'none') el.style.maxWidth = maxW[i];
+      let px = parseFloat(getComputedStyle(el).fontSize);
+      const k = Math.min(1, textW(el, heads.fraunces, px) / textW(el, fam, px));
+      if (k < 0.999) { px *= k; el.style.fontSize = px + 'px'; }
+      for (let n = 0; n < 25 && lineCount(el) > ref[i]; n++) { px *= 0.97; el.style.fontSize = px + 'px'; }
+    });
+  };
+  const setHead = async f => {
+    curHead = f;
+    const fam = heads[f];
+    document.documentElement.style.setProperty('--head', fam);
+    try { const first = fam.split(',')[0]; await Promise.all(['400 40px ', 'italic 300 40px ', '300 40px '].map(v => document.fonts.load(v + first)).concat(document.fonts.load('400 40px Fraunces'))); } catch (e) {}
+    if (curHead === f) fitHeads();
+  };
+  addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitHeads, 150); });
+  setHead('dmserif');
+  const rain = document.getElementById('rain');
+  // Test: #standbild zeigt statt des Videos nur das erste Bild (Flackern beim Scrollen eingrenzen)
+  if (location.hash === '#standbild') { rain.removeAttribute('autoplay'); rain.removeAttribute('src'); rain.load(); }
+  else if (calm) { rain.removeAttribute('autoplay'); rain.pause(); }
+  else { const tryPlay = () => { const p = rain.play(); if (p && p.catch) p.catch(() => {}); }; tryPlay(); }
+
+  // Das Video läuft unsichtbar; die Seite malt jedes Bild selbst auf eine Zeichenfläche. So gibt es nur einen
+  // Zeichenweg (wie beim Standbild): Auf dem Gaming-Monitor des Nutzers flackerte das Video sonst beim Scrollen (01.12.).
+  if (location.hash !== '#standbild') {
+    const lw = document.createElement('canvas');
+    lw.setAttribute('aria-hidden', 'true');
+    lw.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:calc(100% - 4px);z-index:0';
+    rain.after(lw);
+    rain.style.opacity = '0';
+    const lg = lw.getContext('2d');
+    const fitLw = () => { const r = lw.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); lw.width = Math.round(r.width * d); lw.height = Math.round(r.height * d); paint(); };
+    const paint = () => {
+      const vw = rain.videoWidth, vh = rain.videoHeight;
+      if (!vw) return;
+      const k = Math.max(lw.width / vw, lw.height / vh), w = vw * k, h = vh * k;
+      lg.drawImage(rain, (lw.width - w) / 2, (lw.height - h) / 2, w, h);
+    };
+    const loop = () => { paint(); if (rain.requestVideoFrameCallback) rain.requestVideoFrameCallback(loop); else requestAnimationFrame(loop); };
+    const lwRO = new ResizeObserver(fitLw); lwRO.observe(lw);
+    if (rain.readyState >= 2) loop(); else rain.addEventListener('loadeddata', loop, {once: true});
+  }
+
+  // dust motes floating in the lamp light
+  const cv = document.getElementById('dust');
+  const cx = cv.getContext('2d');
+  let motes = [], seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const size = () => {
+    const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    cv.width = r.width * d; cv.height = r.height * d; cx.setTransform(d, 0, 0, d, 0, 0);
+    motes = Array.from({length: 40}, () => ({x: rnd() * r.width, y: rnd() * r.height, r: .5 + rnd() * 1.6, vx: (rnd() - .5) * .12, vy: -.04 - rnd() * .12, t: rnd() * 6.28}));
+  };
+  const tick = () => {
+    const w = cv.clientWidth, h = cv.clientHeight;
+    cx.clearRect(0, 0, w, h);
+    for (const m of motes) {
+      m.x += m.vx; m.y += m.vy; m.t += .015;
+      if (m.y < -5) { m.y = h + 5; m.x = rnd() * w; }
+      const glow = Math.max(0, 1 - Math.hypot(m.x / w - .1, m.y / h - .45) * 1.4);
+      cx.globalAlpha = (.2 + .45 * Math.abs(Math.sin(m.t))) * (.3 + glow);
+      cx.fillStyle = '#ffdcab';
+      cx.beginPath(); cx.arc(m.x, m.y, m.r, 0, 6.283); cx.fill();
+    }
+    requestAnimationFrame(tick);
+  };
+  const dustRO = new ResizeObserver(size); dustRO.observe(cv);
+  if (!calm) tick();
+
+  // galleries: one large view, thumbnails below
+  document.querySelectorAll('[data-gal]').forEach(g => {
+    const view = g.querySelector('.view'), big = view.querySelector('img'), count = g.querySelector('.count');
+    const th = [...g.querySelectorAll('.thumbs button')];
+    let i = 0;
+    const set = n => {
+      i = (n + th.length) % th.length;
+      const src = th[i].querySelector('img');
+      big.classList.add('fade');
+      setTimeout(() => { big.src = src.src; big.alt = src.alt; big.classList.remove('fade'); }, calm ? 0 : 180);
+      th.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
+      const strip = th[i].parentElement;
+      const down = getComputedStyle(strip).flexDirection === 'column';
+      const sr = strip.getBoundingClientRect(), br = th[i].getBoundingClientRect();   // Lage relativ zur Leiste, nicht zur Seite
+      if (down) strip.scrollTo({top: strip.scrollTop + (br.top - sr.top) - (sr.height - br.height) / 2, behavior: calm ? 'auto' : 'smooth'});
+      else strip.scrollTo({left: strip.scrollLeft + (br.left - sr.left) - (sr.width - br.width) / 2, behavior: calm ? 'auto' : 'smooth'});
+      count.textContent = (i + 1) + ' / ' + th.length;
+    };
+    th.forEach((b, k) => b.addEventListener('click', () => set(k)));
+    view.querySelector('.prev').addEventListener('click', () => set(i - 1));
+    view.querySelector('.next').addEventListener('click', () => set(i + 1));
+    view.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { set(i + 1); e.preventDefault(); } if (e.key === 'ArrowLeft') { set(i - 1); e.preventDefault(); } });
+    const first = th[0].querySelector('img'); big.src = first.src; big.alt = first.alt;
+    th.forEach((b, k) => b.setAttribute('aria-current', String(k === 0)));
+    count.textContent = '1 / ' + th.length;
+  });
+
+  // Sprungmarken (Kacheln, Menü): Zielhöhe selbst berechnen, weil CSS-zoom (90 %) die eingebaute Sprungmarke
+  // in manchen Chrome-Versionen an die falsche Höhe bringt. Bei Spielabschnitten landet die Überleitung knapp unter der Oberkante.
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || a.getAttribute('href').length < 2) return;
+    const t = document.querySelector(a.getAttribute('href'));
+    if (!t) return;
+    e.preventDefault();
+    const anchor = t.querySelector('.lead-in') || t;
+    const y = anchor.getBoundingClientRect().top + scrollY - (anchor === t ? 0 : 28);
+    scrollTo({top: Math.max(0, y), behavior: calm ? 'auto' : 'smooth'});
+  });
+
+}
+</script>
+</body>
+</html>

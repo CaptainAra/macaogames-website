@@ -1,0 +1,23 @@
+/* Gemeinsames Aussehen für Impressum und Datenschutz (gleiche Farben und Schriften wie die Startseite) */
+@font-face{font-family:"DM Serif Display";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/dm-serif-display-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/figtree-latin-600-normal.woff2) format("woff2")}
+:root{--bg:#16100c;--ink:#f6ecdf;--mute:#c2b09c;--line:rgba(246,236,223,.13);--lamp:#f2bd7c;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--lamp)}
+.wrap{max-width:760px;margin:0 auto;padding:40px max(5vw,16px) 80px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:56px}
+.top img{height:56px;width:auto;display:block}
+.top a.back{color:var(--mute);text-decoration:none;font-size:15px}
+.top a.back:hover{color:var(--ink)}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(2.2rem,5vw,3.2rem);margin-bottom:8px}
+.sub{color:var(--mute);margin:0 0 40px}
+h2{font-size:1.5rem;margin:40px 0 10px;color:var(--lamp)}
+p,li{color:var(--mute)}
+p{margin:0 0 14px}
+ul{padding-left:20px;margin:0 0 14px}
+strong{color:var(--ink);font-weight:600}
+footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer a{color:var(--mute);margin-right:18px}
